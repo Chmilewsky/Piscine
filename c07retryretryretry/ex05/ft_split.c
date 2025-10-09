@@ -6,7 +6,7 @@
 /*   By: gchmilew <gchmilew@student.42lyon.fr>      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/06 13:34:19 by gchmilew          #+#    #+#             */
-/*   Updated: 2025/10/08 21:31:35 by gchmilew         ###   ########.fr       */
+/*   Updated: 2025/10/09 09:29:47 by gchmilew         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include <stdlib.h>
@@ -28,21 +28,20 @@ int	in_sep(char str, char *set)
 int	sepcounter(char *str, char *set)
 {
 	int	i;
-	int	j;
 	int	count;
 
 	i = 0;
-	j = 0;
 	count = 0;
 	while (str[i])
 	{
-		if (in_sep(str[i], set))
+		if (str[i] && !in_sep(str[i], set))
 		{
-			count++;
-			while (in_sep(str[i], set))
+			while (str[i] && !in_sep(str[i], set))
 				i++;
+			count++;
 		}
-		i++;
+		while (str[i] && in_sep(str[i], set))
+			i++;
 	}
 	return (count);
 }
@@ -85,24 +84,26 @@ char	**ft_split(char *str, char *charset)
 	while (str[i])
 	{
 		while (str[i] && in_sep(str[i], charset))
-			i++;		
+			i++;
 		start = i;
 		while (str[i] && !in_sep(str[i], charset))
 			i++;
-		tab[j++] = wordcpy(str, start, i);
+		if (i > start)
+			tab[j++] = wordcpy(str, start, i);
 	}
 	tab[j] = NULL;
 	return (tab);
 }
-
+/*
 #include <stdio.h>
 int main(void)
 {
-	char *str = "74jt74j7jttjjljimite";
-	char *charset = "74tj";
+	char *str = "dkjAkfjfEfghadhdhojohFkjffjfopiroiywet9873987
+	324hef988Djh39Yfjkb7y3wrhffARGGRRSejytuf";
+	char *charset = "aaa7ELHSF49872354tj";
 	char **tab = ft_split(str, charset);
-	for(int y = 0; y < 4; y++)
-		printf("%s\n", tab[y]);
+	for(int y = 0; tab[y] ; y++)
+		printf("%s\n", tab[y+1]);
 	return (0);
 }
-
+*/
